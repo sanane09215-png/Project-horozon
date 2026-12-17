@@ -1,0 +1,27 @@
+
+name: PROJECT HORIZON Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - ana
+
+jobs:
+  check-project:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Godot projesini çıkar
+        run: |
+          mkdir game
+          unzip PROJECT_HORIZON_v0.9.2.zip -d game
+          test -f game/project.godot
+
+      - name: Proje dosyalarını kontrol et
+        run: |
+          echo "PROJECT HORIZON dosyalari bulundu."
+          find game -maxdepth 2 -type f
